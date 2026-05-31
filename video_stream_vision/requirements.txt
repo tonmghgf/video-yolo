@@ -1,0 +1,10 @@
+# 视频流开发 - 视觉大模型
+# 案例6：通过 EasyDarwin + ffmpeg 模拟视频推流与拉流，结合视觉大模型进行实时处理
+
+opencv-python>=4.8.0
+numpy>=1.24.0
+ultralytics>=8.0.0
+langchain-community>=0.0.10
+langchain-core>=0.1.0
+openai>=1.0.0
+Pillow>=10.0.0
