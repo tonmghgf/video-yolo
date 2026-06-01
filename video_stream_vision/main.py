@@ -146,12 +146,18 @@ def mode_realtime():
     question = input("请输入提问内容 (默认: 请描述这张图片中的内容。): ").strip()
     interval = input("每隔多少帧分析一次 (默认: 30): ").strip()
     enable_yolo = input("同时启用 YOLO 检测? (y/n, 默认: n): ").strip().lower() == "y"
+    enable_push = input("启用 RTSP 推流到 output? (y/n, 默认: y): ").strip().lower() != "n"
+    push_url = ""
+    if enable_push:
+        push_url = input("请输入 RTSP 输出地址 (默认: rtsp://127.0.0.1:25544/output): ").strip()
 
     processor = RealtimeVisionProcessor(
         source=source or None,
         question=question or None,
         frame_interval=int(interval) if interval.isdigit() else None,
         enable_yolo=enable_yolo,
+        enable_rtsp_push=enable_push,
+        rtsp_output_url=push_url or None,
     )
     processor.run()
 
